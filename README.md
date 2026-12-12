@@ -35,44 +35,6 @@ Puedes probar e instalar la extensión en 15 segundos siguiendo estos pasos:
 
 ---
 
-## 📦 Cómo Publicarla por Aparte en GitHub
-
-Esta carpeta está diseñada como un proyecto completamente autónomo. Si deseas crear un repositorio en GitHub para la extensión:
-
-1. Crea un repositorio nuevo en GitHub (por ejemplo `liraloud-extension` o `liraloud-browser-connector`).
-2. Abre una terminal dentro de esta carpeta:
-   ```bash
-   cd liraloud-extension
-   git init
-   git add .
-   git commit -m "feat: versión inicial de la extensión LiraLoud"
-   git branch -M main
-   git remote add origin https://github.com/TU_USUARIO/liraloud-extension.git
-   git push -u origin main
-   ```
-
----
-
-## 🏪 Cómo Publicarla en las Tiendas Oficiales
-
-### 1. Preparar el archivo `.zip`
-Comprime todo el contenido de esta carpeta (asegúrate de que `manifest.json` esté en la raíz del archivo ZIP, no dentro de una subcarpeta):
-- En Windows: Selecciona todos los archivos (`manifest.json`, `background.js`, carpetas `icons` y `popup`) -> Clic derecho -> *Comprimir en archivo ZIP*. Nómbralo `liraloud-extension-v1.0.0.zip`.
-
-### 2. Chrome Web Store
-1. Accede al [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole/).
-2. Haz clic en **"Nuevo elemento"** y sube el archivo `.zip`.
-3. Completa la descripción, sube capturas de pantalla de la extensión y selecciona la categoría *Productividad* / *Accesibilidad*.
-4. Envía a revisión.
-
-### 3. Microsoft Edge Add-ons
-1. Accede al [Microsoft Partner Center](https://partner.microsoft.com/dashboard/microsoftedge).
-2. Crea una cuenta de desarrollador de Edge (el registro es gratuito).
-3. Haz clic en **"Crear nueva extensión"** y sube el mismo archivo `.zip`.
-4. Envía a revisión.
-
----
-
 ## 🔧 Requisitos Técnicos
 
 Para que la extensión envíe documentos con éxito, la aplicación de escritorio **LiraLoud** debe estar ejecutándose en tu equipo. LiraLoud levanta automáticamente un receptor local en el puerto `54321` cuando se inicia.
