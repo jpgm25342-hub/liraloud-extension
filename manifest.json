@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "LiraLoud — Enviar a Lector",
+  "version": "2.0.0",
+  "description": "Envía PDFs, artículos web y texto seleccionado directamente a LiraLoud para escucharlos con voz neuronal en un solo clic.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "LiraLoud — Enviar a Lector"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "notifications",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:54321/*",
+    "http://localhost:54321/*"
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+L"
+      },
+      "description": "Abrir panel de LiraLoud"
+    },
+    "enviar_directo": {
+      "suggested_key": {
+        "default": "Alt+L"
+      },
+      "description": "Enviar PDF o página actual inmediatamente a LiraLoud"
+    }
+  }
+}

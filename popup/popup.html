@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LiraLoud Connector</title>
+  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="mirror.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="brand">
+        <img src="../icons/icon32.png" alt="LiraLoud" class="brand-icon">
+        <div class="brand-text">
+          <span class="brand-title">LiraLoud</span>
+          <span class="brand-subtitle">Lector TTS Inteligente</span>
+        </div>
+      </div>
+      <div id="badge-estado" class="badge-status checking">
+        <span class="dot"></span>
+        <span id="txt-estado" class="status-label">Verificando...</span>
+      </div>
+    </header>
+
+    <main class="popup-content">
+      <!-- Document Info Card -->
+      <div class="card-documento">
+        <div class="doc-icon-container">
+          <span id="doc-type-icon" class="doc-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </span>
+        </div>
+        <div class="doc-info">
+          <span id="doc-type-label" class="doc-type">Documento PDF</span>
+          <h1 id="doc-title" class="doc-title" title="Cargando...">Detectando página...</h1>
+          <p id="doc-url" class="doc-url" title="URL">...</p>
+        </div>
+      </div>
+
+      <!-- Mode Selector -->
+      <div class="mode-switcher" role="tablist" aria-label="Modo de lectura">
+        <button id="tab-mode-app" type="button" role="tab" aria-selected="true" class="mode-tab active">
+          Abrir en LiraLoud
+        </button>
+        <button id="tab-mode-karaoke" type="button" role="tab" aria-selected="false" class="mode-tab">
+          Leer en esta página
+        </button>
+      </div>
+
+      <!-- Panel A: Classic Send to Desktop App -->
+      <section id="panel-open-app" class="mode-panel" aria-label="Abrir en LiraLoud">
+        <button id="btn-enviar" type="button" class="btn-primary" disabled>
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </span>
+          <span id="btn-text">Enviar a LiraLoud</span>
+        </button>
+
+        <button id="btn-enviar-seleccion" type="button" class="btn-secondary oculto" disabled>
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 7V4h16v3"></path>
+              <path d="M9 20h6"></path>
+              <path d="M12 4v16"></path>
+            </svg>
+          </span>
+          <span id="btn-seleccion-text">Leer solo texto seleccionado</span>
+        </button>
+      </section>
+
+      <!-- Panel B: Mirror Karaoke In-Page -->
+      <section id="panel-page-karaoke" class="mode-panel oculto" aria-label="Karaoke espejo en esta página">
+        <div class="mirror-header-row">
+          <span id="mirror-sync-status" class="mirror-sync-pill">Sincronizando con LiraLoud...</span>
+          <span id="badge-privacidad" class="privacy-pill oculto">Privacidad activa</span>
+        </div>
+
+        <div id="banner-privacidad" class="privacy-banner oculto" role="alert">
+          Modo privacidad activo en LiraLoud: las voces en la nube están bloqueadas.
+        </div>
+
+        <!-- Playback Controls -->
+        <div class="karaoke-playback-card">
+          <div class="karaoke-playback-top">
+            <span class="section-caption">Karaoke espejo en página</span>
+            <span id="karaoke-state-pill" class="state-pill">Listo</span>
+          </div>
+          <div class="playback-actions">
+            <button id="btn-karaoke-play" type="button" class="btn-primary btn-compact" disabled>
+              Iniciar
+            </button>
+            <button id="btn-karaoke-pause" type="button" class="btn-secondary btn-compact" disabled>
+              Pausar
+            </button>
+            <button id="btn-karaoke-stop" type="button" class="btn-danger-ghost btn-compact" disabled>
+              Detener
+            </button>
+          </div>
+          <button id="btn-karaoke-hud" type="button" class="btn-secondary btn-compact" disabled>
+            Abrir barra flotante (clic para leer)
+          </button>
+        </div>
+
+        <!-- Mirror Settings from LiraLoud -->
+        <div class="mirror-card">
+          <div class="mirror-field">
+            <label for="select-voz" class="field-label">Voz de LiraLoud</label>
+            <select id="select-voz" class="mirror-select" disabled>
+              <option value="">Cargando voces desde LiraLoud...</option>
+            </select>
+          </div>
+
+          <div class="mirror-field">
+            <div class="field-label-row">
+              <label for="range-velocidad" class="field-label">Velocidad</label>
+              <span id="txt-velocidad" class="speed-value">1.0x</span>
+            </div>
+            <input
+              id="range-velocidad"
+              type="range"
+              class="mirror-range"
+              min="0.5"
+              max="2.0"
+              step="0.1"
+              value="1.0"
+              disabled
+            >
+          </div>
+
+          <div class="mirror-toggles">
+            <label class="mirror-toggle-row" for="toggle-teatro">
+              <div class="toggle-copy">
+                <span class="toggle-title">Modo Teatro</span>
+                <span id="meta-teatro" class="toggle-meta">Espejo de LiraLoud</span>
+              </div>
+              <input id="toggle-teatro" type="checkbox" class="mirror-switch" disabled>
+            </label>
+
+            <label class="mirror-toggle-row" for="toggle-diccionario">
+              <div class="toggle-copy">
+                <span class="toggle-title">Diccionario de abreviaturas</span>
+                <span id="meta-diccionario" class="toggle-meta">Espejo de LiraLoud</span>
+              </div>
+              <input id="toggle-diccionario" type="checkbox" class="mirror-switch" disabled>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Feedback Area -->
+      <div id="mensaje-feedback" class="mensaje-feedback oculto"></div>
+    </main>
+
+    <!-- Footer Tips -->
+    <footer class="popup-footer">
+      <div class="tip-row">
+        <span class="tip-kbd">Alt + L</span>
+        <span class="tip-text">para enviar al instante sin abrir el panel</span>
+      </div>
+      <div class="tip-sub">LiraLoud es la fuente única de voces, teatro y privacidad</div>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
